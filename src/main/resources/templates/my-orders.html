@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <h1 th:text="#{app.myOrders}">My Orders</h1>
+
+    <div th:if="${orders.isEmpty()}">
+        <p th:text="#{page.orders.noOrders}">No orders found.</p>
+    </div>
+
+    <div th:if="${!orders.isEmpty()}">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th th:text="#{table.orderId}">Order ID</th>
+                    <th th:text="#{table.date}">Date</th>
+                    <th th:text="#{table.total}">Total</th>
+                    <th th:text="#{table.status}">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td style="font-weight:600;" th:text="${order.id}"></td>
+                    <td th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    <td style="font-weight:bold;" th:text="${order.totalAmount}"></td>
+                    <td>
+                        <span class="badge" style="background:#555; color:white; padding:5px 10px; border-radius:4px; font-size:0.8rem;" th:text="${#messages.msg('status.' + order.status)}"></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

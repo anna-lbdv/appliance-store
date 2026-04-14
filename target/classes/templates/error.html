@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div class="container">
+    <h1 class="error" th:text="#{app.error}">An Error Occurred</h1>
+    <p th:if="${errorMessage != null}" th:text="${errorMessage != 'app.error' ? errorMessage : #messages.msg('app.error')}" class="error"></p>
+    <p th:if="${errorMessage == null and message != null}" th:text="${message}" class="error"></p>
+    <p th:if="${url != null}"><span th:text="#{page.error.url}">URL</span>: <span th:text="${url}"></span></p>
+    <p th:if="${url == null and path != null}"><span th:text="#{page.error.url}">URL</span>: <span th:text="${path}"></span></p>
+    <a th:href="@{/}" th:text="#{app.returnHome}">Return to Home</a>
+</div>
+
+</body>
+</html>
+

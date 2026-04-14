@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <h1 th:text="#{app.manageOrders}">Manage Orders</h1>
+    
+    <div th:if="${orders.isEmpty()}">
+        <p th:text="#{page.orders.noOrdersManage}">There are no orders.</p>
+    </div>
+
+    <div th:if="${!orders.isEmpty()}">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th th:text="#{table.orderId}">Order ID</th>
+                    <th th:text="#{table.user}">User ID</th>
+                    <th th:text="#{table.date}">Date</th>
+                    <th th:text="#{table.status}">Status</th>
+                    <th th:text="#{table.total}">Total ($)</th>
+                    <th th:text="#{table.action}">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="order : ${orders}">
+                    <td style="font-weight:600;" th:text="${order.id}"></td>
+                    <td th:text="${order.userId}"></td>
+                    <td th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                    <td>
+                        <form th:action="@{/orders/manage/{id}/status(id=${order.id})}" method="post" style="display:flex; gap:10px;">
+                            <select name="status" style="padding:5px;">
+                                <option value="PENDING" th:selected="${order.status == 'PENDING'}" th:text="#{status.PENDING}">PENDING</option>
+                                <option value="PROCESSING" th:selected="${order.status == 'PROCESSING'}" th:text="#{status.PROCESSING}">PROCESSING</option>
+                                <option value="SHIPPED" th:selected="${order.status == 'SHIPPED'}" th:text="#{status.SHIPPED}">SHIPPED</option>
+                                <option value="DELIVERED" th:selected="${order.status == 'DELIVERED'}" th:text="#{status.DELIVERED}">DELIVERED</option>
+                                <option value="CANCELLED" th:selected="${order.status == 'CANCELLED'}" th:text="#{status.CANCELLED}">CANCELLED</option>
+                            </select>
+                            <button type="submit" class="btn-primary" style="padding:5px 10px; font-size:0.8rem;" th:text="#{form.submit.update}">Update</button>
+                        </form>
+                    </td>
+                    <td style="font-weight:bold;" th:text="${order.totalAmount}"></td>
+                    <td>
+                        <a th:href="@{/orders/manage/details/{id}(id=${order.id})}" class="btn-primary" style="padding:5px 10px; font-size:0.8rem; display:inline-block;" th:text="#{table.view}">View Details</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

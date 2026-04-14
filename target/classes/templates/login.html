@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <div class="form-container">
+        <h1 th:text="#{app.login}" style="margin-top:0; border-bottom:2px solid var(--border-color); padding-bottom:10px;">Login</h1>
+        <div th:if="${param.logout}" class="success" th:text="#{page.login.loggedOut}">You have been logged out.</div>
+        <div th:if="${param.registered}" class="success" th:text="#{page.login.registered}">Registration successful! Please log in.</div>
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        <form th:action="@{/login}" th:object="${loginRequest}" method="post">
+            <div class="form-group">
+                <label for="username" th:text="#{form.username}">Username:</label>
+                <input type="text" id="username" th:field="*{username}"/>
+                <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" th:text="#{form.password}">Password:</label>
+                <input type="password" id="password" th:field="*{password}"/>
+                <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width:100%;" th:text="#{form.submit.login}">Login</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

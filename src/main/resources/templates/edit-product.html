@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div class="container">
+    <h1 th:text="#{page.editProduct.title}">Edit Product</h1>
+    
+    <form th:action="@{/products/manage/edit/{id}(id=${productId})}" th:object="${productDto}" method="post">
+        <div class="form-group">
+            <label th:text="#{form.name}">Name:</label>
+            <input type="text" th:field="*{name}"/>
+            <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.description}">Description:</label>
+            <textarea th:field="*{description}"></textarea>
+            <span class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.price}">Price:</label>
+            <input type="number" step="0.01" th:field="*{price}"/>
+            <span class="error" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></span>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.stock}">Stock Quantity:</label>
+            <input type="number" th:field="*{stockQuantity}"/>
+            <span class="error" th:if="${#fields.hasErrors('stockQuantity')}" th:errors="*{stockQuantity}"></span>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.category}">Category:</label>
+            <select th:field="*{categoryId}">
+                <option value="" th:text="#{form.category.select}">-- Select category --</option>
+                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></span>
+        </div>
+        <button type="submit" class="btn-primary" th:text="#{form.submit.updateProduct}">Update Product</button>
+    </form>
+</div>
+
+</body>
+</html>

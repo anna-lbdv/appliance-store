@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <h1 th:text="#{page.checkout.title}">Checkout</h1>
+    
+    <div class="form-container" style="max-width:800px; padding:0; margin:0;" th:if="${!cart.items.isEmpty()}">
+        <table class="data-table" style="margin-top:0;">
+            <thead>
+                <tr>
+                    <th th:text="#{table.product}">Product</th>
+                    <th th:text="#{table.price}">Price</th>
+                    <th th:text="#{table.quantity}">Quantity</th>
+                    <th th:text="#{table.subtotal}">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cart.items}">
+                    <td style="font-weight:600;" th:text="${item.product.name}"></td>
+                    <td th:text="'$' + ${item.product.price}"></td>
+                    <td th:text="${item.quantity}"></td>
+                    <td style="font-weight:bold;" th:text="'$' + ${item.subtotal}"></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="text-align:right; padding:15px; font-size:1.2rem; font-weight:800; border-top:2px solid var(--primary-color); background:var(--bg-white);">
+            <span th:text="#{page.checkout.total}">Total:</span> $<span th:text="${cart.totalAmount}"></span>
+        </div>
+        <div style="background:var(--bg-light); padding:30px; border-top:2px solid var(--primary-color);">
+            <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div>
+            <div th:if="${error}" class="error" th:text="${error}"></div>
+            <form th:action="@{/checkout/order}" method="post" style="display:flex; flex-direction:column; gap:20px;">
+                <div class="form-group">
+                    <label for="voucherCode" th:text="#{form.voucherCode}">Apply Voucher Code (Optional):</label>
+                    <input type="text" id="voucherCode" name="voucherCode" style="width:200px;">
+                </div>
+                <div>
+                    <button type="submit" class="btn-primary" style="background:var(--primary-color); color:var(--text-main);" th:text="#{form.submit.confirmOrder}">Confirm and Place Order</button>
+                    <a th:href="@{/cart}" class="btn-card" style="margin-left:20px; display:inline-block; width:auto;" th:text="#{form.submit.backToCart}">Back to Cart</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div th:if="${cart.items.isEmpty()}">
+        <p th:text="#{page.checkout.cartEmpty}">Your cart is empty. Cannot checkout.</p>
+        <a th:href="@{/catalog}" class="btn-primary" th:text="#{page.checkout.returnCatalog}">Return to Catalog</a>
+    </div>
+</div>
+
+</body>
+</html>

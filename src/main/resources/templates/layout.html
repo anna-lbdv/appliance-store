@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title th:text="#{app.title}">Appliance Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div th:fragment="header">
+    <div class="top-bar">
+        <div th:text="#{app.subtitle}">Appliance Retail Excellence</div>
+        <div>
+            <a href="?lang=en">EN</a>
+            <a href="?lang=uk">UK</a>
+            <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/orders/my}" th:text="#{app.myOrders}">My Orders</a>
+            <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/favorites}" th:text="#{app.favorites}">Favorites</a>
+        </div>
+    </div>
+    
+    <header class="main-header">
+        <div class="logo">
+            <a th:href="@{/}"><h2 th:text="#{app.title}">Appliance Store</h2></a>
+        </div>
+        
+        <nav class="main-nav">
+            <a th:href="@{/}" th:text="#{app.home}">Home</a>
+            <a th:href="@{/catalog}" th:text="#{app.catalog}">Catalog</a>
+            
+            <a sec:authorize="hasAnyRole('EMPLOYEE', 'ADMIN')" th:href="@{/orders/manage}" th:text="#{app.manageOrders}">Manage Orders</a>
+            <span sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/products/manage}" th:text="#{app.manageProducts}">Manage Products</a>
+                <a th:href="@{/vouchers/manage}" th:text="#{app.manageVouchers}">Manage Vouchers</a>
+            </span>
+        </nav>
+        
+        <div class="action-nav">
+            <a sec:authorize="hasRole('CUSTOMER')" th:href="@{/cart}" class="highlight-btn" th:text="#{app.cart}">Cart</a>
+            
+            <span sec:authorize="!isAuthenticated()">
+                <a th:href="@{/login}" th:text="#{app.login}">Login</a>
+                <a th:href="@{/register}" th:text="#{app.register}" class="highlight-btn">Register</a>
+            </span>
+            <a sec:authorize="isAuthenticated()" th:href="@{/logout}" th:text="#{app.logout}">Logout</a>
+        </div>
+    </header>
+    
+    <div th:if="${error}" style="background: var(--error-color); color: white; padding: 10px; text-align: center;" th:text="${error}"></div>
+    <div th:if="${success}" style="background: var(--success-color); color: white; padding: 10px; text-align: center;" th:text="${success}"></div>
+</div>
+
+<div id="content" class="container">
+    <!-- Existing Page Content Renders Here implicitly if not using fragments for everything, but since we use th:replace="~{layout :: header}", content is in individual files. -->
+</div>
+
+</body>
+</html>

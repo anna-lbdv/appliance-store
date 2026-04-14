@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div class="container">
+    <h1 th:text="#{page.favorites.title}">Your Favorites</h1>
+    
+    <p th:if="${favorites.isEmpty()}" th:text="#{page.favorites.empty}">You have no favorites yet.</p>
+
+    <table th:if="${!favorites.isEmpty()}" class="data-table">
+        <thead>
+            <tr>
+                <th th:text="#{table.product}">Product</th>
+                <th th:text="#{table.action}">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="favorite : ${favorites}">
+                <td><a th:href="@{/catalog/product/{id}(id=${favorite.product.id})}" th:text="${favorite.product.name}"></a></td>
+                <td>
+                    <form th:action="@{/favorites/remove/{id}(id=${favorite.id})}" method="post">
+                        <button type="submit" class="btn-danger" th:text="#{form.submit.remove}">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

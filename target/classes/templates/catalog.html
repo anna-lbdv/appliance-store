@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content" class="catalog-layout">
+    
+    <div class="sidebar">
+        <h3 th:text="#{sidebar.categories}">Categories</h3>
+        <ul>
+            <li><a th:href="@{/catalog}" th:text="#{sidebar.allProducts}">All Products</a></li>
+            <li><a th:href="@{/catalog(category=1)}" th:text="#{sidebar.refrigerators}">Refrigerators</a></li>
+            <li><a th:href="@{/catalog(category=2)}" th:text="#{sidebar.washingMachines}">Washing Machines</a></li>
+            <li><a th:href="@{/catalog(category=3)}" th:text="#{sidebar.microwaves}">Microwaves</a></li>
+            <li><a th:href="@{/catalog(category=4)}" th:text="#{sidebar.ovens}">Ovens</a></li>
+            <li><a th:href="@{/catalog(category=5)}" th:text="#{sidebar.dishwashers}">Dishwashers</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-catalog">
+        <h1 th:text="#{app.catalog}" style="margin-top:0;">Product Catalog</h1>
+        
+        <form class="search-bar" th:action="@{/catalog}" method="get">
+            <input type="text" name="search" th:placeholder="#{form.searchPlaceholder}" th:value="${search}" style="flex:1;">
+            
+            <select name="sort">
+                <option value="name,asc" th:selected="${sort == 'name,asc'}" th:text="#{sort.nameAsc}">Name (A-Z)</option>
+                <option value="name,desc" th:selected="${sort == 'name,desc'}" th:text="#{sort.nameDesc}">Name (Z-A)</option>
+                <option value="price,asc" th:selected="${sort == 'price,asc'}" th:text="#{sort.priceAsc}">Price (Low to High)</option>
+                <option value="price,desc" th:selected="${sort == 'price,desc'}" th:text="#{sort.priceDesc}">Price (High to Low)</option>
+            </select>
+            
+            <input th:if="${category != null}" type="hidden" name="category" th:value="${category}">
+            <button type="submit" th:text="#{form.apply}">Apply</button>
+        </form>
+        
+        <p th:if="${productPage.isEmpty()}" th:text="#{page.catalog.noProducts}">No products found.</p>
+
+        <div class="product-grid" th:if="${!productPage.isEmpty()}">
+            <div class="product-card" th:each="product : ${productPage.content}">
+                <div class="product-image-ph" th:text="${#messages.msgOrNull('product.' + product.id + '.name') ?: product.name}">Image Placeholder</div>
+                <div class="product-info">
+                    <div class="product-category" th:text="${#messages.msgOrNull('category.' + product.category.id + '.name') ?: product.category.name}">Category</div>
+                    <div class="product-title" th:text="${#messages.msgOrNull('product.' + product.id + '.name') ?: product.name}">Product Name</div>
+                    <div class="product-price">$<span th:text="${product.price}"></span></div>
+                    <a class="btn-card" th:href="@{/catalog/product/{id}(id=${product.id})}" th:text="#{table.view}">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;" th:if="${totalPages > 1}">
+            <strong th:text="#{table.pages}">Pages: </strong>
+            <span th:each="i: ${#numbers.sequence(0, totalPages - 1)}">
+                <a th:if="${currentPage != i}" th:href="@{/catalog(page=${i}, size=${productPage.size}, search=${search}, category=${category}, sort=${sort})}" th:text="${i + 1}" style="padding: 5px 10px; border: 1px solid #ccc; margin-right: 5px;"></a>
+                <span th:unless="${currentPage != i}" th:text="${i + 1}" style="padding: 5px 10px; border: 1px solid var(--text-main); background: var(--bg-white); margin-right: 5px; font-weight: bold;"></span>
+            </span>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

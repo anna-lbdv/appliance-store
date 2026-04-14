@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <h1 th:text="#{app.manageProducts}">Manage Products</h1>
+    <div style="margin-bottom: 20px;">
+        <a th:href="@{/products/manage/create}" class="btn-primary" th:text="#{form.submit.createProduct}">Create Product</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th th:text="#{table.id}">ID</th>
+                <th th:text="#{table.name}">Name</th>
+                <th th:text="#{table.category}">Category</th>
+                <th th:text="#{table.price}">Price</th>
+                <th th:text="#{table.stock}">Stock</th>
+                <th th:text="#{table.action}">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="product : ${products}">
+                <td th:text="${product.id}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.category.name}"></td>
+                <td th:text="${product.price}"></td>
+                <td th:text="${product.stockQuantity}"></td>
+                <td>
+                    <a th:href="@{/products/manage/edit/{id}(id=${product.id})}" class="btn-primary" style="padding:5px 10px; font-size:0.8rem; display:inline-block;" th:text="#{table.edit}">Edit</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
+

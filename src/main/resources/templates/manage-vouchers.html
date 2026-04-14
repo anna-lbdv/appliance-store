@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div class="container">
+    <div id="content">
+    <h1 th:text="#{app.manageVouchers}">Manage Vouchers</h1>
+
+    <div style="margin-bottom: 20px;">
+        <a th:href="@{/vouchers/manage/create}" class="btn-primary" th:text="#{form.submit.createVoucher}">Create Voucher</a>
+    </div>
+
+    <p th:if="${vouchers.isEmpty()}" th:text="#{page.vouchers.noVouchers}">There are no vouchers.</p>
+
+    <table class="data-table" th:if="${!vouchers.isEmpty()}">
+        <thead>
+            <tr>
+                <th th:text="#{table.id}">ID</th>
+                <th th:text="#{table.code}">Code</th>
+                <th th:text="#{table.type}">Type</th>
+                <th th:text="#{table.value}">Value</th>
+                <th th:text="#{table.expiration}">Expiration</th>
+                <th th:text="#{table.active}">Active</th>
+                <th th:text="#{table.action}">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="voucher : ${vouchers}">
+                <td th:text="${voucher.id}"></td>
+                <td th:text="${voucher.code}"></td>
+                <td th:text="${#messages.msg('discount.' + voucher.discountType)}"></td>
+                <td th:text="${voucher.discountValue}"></td>
+                <td th:text="${voucher.expirationDate}"></td>
+                <td th:text="${voucher.active}"></td>
+                <td>
+                    <form th:action="@{/vouchers/manage/toggle/{id}(id=${voucher.id})}" method="post">
+                        <button type="submit"
+                                th:text="${voucher.active} ? #{form.submit.deactivate} : #{form.submit.activate}">
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</div>
+
+</body>
+</html>

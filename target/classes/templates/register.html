@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <div class="form-container">
+        <h1 th:text="#{app.register}" style="margin-top:0; border-bottom:2px solid var(--border-color); padding-bottom:10px;">Register</h1>
+        <div class="error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+        <form th:action="@{/register}" th:object="${user}" method="post">
+            <div class="form-group">
+                <label for="username" th:text="#{form.username}">Username:</label>
+                <input type="text" id="username" th:field="*{username}"/>
+                <span class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" th:text="#{form.email}">Email:</label>
+                <input type="email" id="email" th:field="*{email}"/>
+                <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="password" th:text="#{form.password}">Password:</label>
+                <input type="password" id="password" th:field="*{password}"/>
+                <span class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+            
+            <div class="form-group">
+                <label for="matchingPassword" th:text="#{form.confirmPassword}">Confirm Password:</label>
+                <input type="password" id="matchingPassword" th:field="*{matchingPassword}"/>
+                <span class="error" th:if="${#fields.hasErrors('matchingPassword')}" th:errors="*{matchingPassword}"></span>
+                <span class="error" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></span>
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width:100%;" th:text="#{form.submit.register}">Register</button>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>
+

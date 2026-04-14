@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div class="container">
+    <h1 th:text="#{page.createVoucher.title}">Create Voucher</h1>
+
+    <form th:action="@{/vouchers/manage/create}" th:object="${voucher}" method="post">
+        <div class="form-group">
+            <label th:text="#{form.voucher.code}">Code:</label>
+            <input type="text" th:field="*{code}" required/>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.voucher.discountType}">Discount Type:</label>
+            <select th:field="*{discountType}">
+                <option th:each="t : ${discountTypes}" th:value="${t}" th:text="${#messages.msg('discount.' + t)}"></option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.voucher.discountValue}">Discount Value:</label>
+            <input type="number" step="0.01" th:field="*{discountValue}" required/>
+        </div>
+        <div class="form-group">
+            <label th:text="#{form.voucher.expiration}">Expiration Date:</label>
+            <input type="date" th:field="*{expirationDate}"/>
+        </div>
+        <div class="form-group">
+            <label>
+                <input type="checkbox" th:field="*{active}"/>
+                <span th:text="#{form.voucher.active}">Active</span>
+            </label>
+        </div>
+        <button type="submit" class="btn-primary" th:text="#{form.submit.createVoucher}">Create Voucher</button>
+    </form>
+</div>
+
+</body>
+</html>

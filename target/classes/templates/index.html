@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <div class="hero">
+        <div class="hero-text">
+            <span class="badge" th:text="#{app.badge}">E&E SPECIAL</span>
+            <h1 th:text="#{page.home.welcome}">Welcome to the Appliance Store</h1>
+            <p th:text="#{page.home.subtitle}" style="font-size:1.2rem; margin-bottom: 30px; color:#555;">Find the best domestic appliances at unbeatable prices.</p>
+            <a th:href="@{/catalog}" class="hero-btn" th:text="#{page.home.browse}">Browse our Catalog</a>
+        </div>
+        <div class="hero-image" style="flex:1; display:flex; justify-content:center;">
+             <div style="background:var(--bg-white); width:250px; height:350px; border:1px solid #ddd; display:flex; align-items:center; justify-content:center; color:#ccc; font-weight:800; font-size:1.5rem; text-align:center;" th:utext="#{app.premium}">
+                 PREMIUM<br>APPLIANCES
+             </div>
+        </div>
+    </div>
+    
+    <!-- Normally featured items would go here, linking to catalog for now -->
+</div>
+
+</body>
+</html>
+

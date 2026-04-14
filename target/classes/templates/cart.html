@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <h1 th:text="#{page.cart.title}">Your Cart</h1>
+    
+    <div th:if="${cart.items.isEmpty()}">
+        <p th:text="#{page.cart.empty}">Your cart is empty.</p>
+        <a th:href="@{/catalog}" class="btn-primary" th:text="#{page.cart.continue}">Continue Shopping</a>
+    </div>
+
+    <div th:if="${!cart.items.isEmpty()}" style="background:var(--bg-white); padding:30px; border:1px solid var(--border-color);">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th th:text="#{table.product}">Product</th>
+                    <th th:text="#{table.price}">Price</th>
+                    <th th:text="#{table.quantity}">Quantity</th>
+                    <th th:text="#{table.subtotal}">Subtotal</th>
+                    <th th:text="#{table.action}">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="item : ${cart.items}">
+                    <td style="font-weight:600;" th:text="${item.product.name}"></td>
+                    <td th:text="'$' + ${item.product.price}"></td>
+                    <td>
+                        <form th:action="@{/cart/update/{id}(id=${item.id})}" method="post" style="display:flex; gap:10px;">
+                            <input type="number" name="quantity" th:value="${item.quantity}" min="1" th:max="${item.product.stockQuantity}" style="width:60px; padding:5px;">
+                            <button type="submit" class="btn-primary" style="padding:5px 10px; font-size:0.8rem;" th:text="#{form.submit.update}">Update</button>
+                        </form>
+                    </td>
+                    <td style="font-weight:bold;" th:text="'$' + ${item.subtotal}"></td>
+                    <td>
+                        <form th:action="@{/cart/remove/{id}(id=${item.id})}" method="post" style="display:inline;">
+                            <button type="submit" class="btn-danger" th:text="#{form.submit.remove}">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="text-align:right; padding:15px 0; font-size:1.2rem; font-weight:800; border-top:2px solid var(--primary-color); margin-top:10px;">
+            <span th:text="#{page.cart.total}">Total:</span> $<span th:text="${cart.totalAmount}"></span>
+        </div>
+        <div style="margin-top: 15px; display:flex; justify-content:space-between; align-items:center;">
+            <form th:action="@{/cart/clear}" method="post" style="display:inline;">
+                <button type="submit" class="btn-primary" style="background:#555;" th:text="#{form.submit.clearCart}">Clear Cart</button>
+            </form>
+            <a th:href="@{/checkout}" class="btn-primary" style="background:var(--primary-color); color:var(--text-main);" th:text="#{form.submit.checkout}">Proceed to Checkout</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

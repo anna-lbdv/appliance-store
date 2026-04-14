@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head}"></head>
+<body>
+<div th:replace="~{layout :: header}"></div>
+
+<div id="content">
+    <h1><span th:text="#{page.orders.orderNumber}">Order #</span><span th:text="${order.id}"></span></h1>
+
+    <div style="margin-bottom:20px;">
+        <p><strong th:text="#{table.user}">User ID</strong>: <span th:text="${order.userId}"></span></p>
+        <p><strong th:text="#{table.date}">Date</strong>: <span th:text="${#temporals.format(order.orderDate, 'yyyy-MM-dd HH:mm:ss')}"></span></p>
+        <p><strong th:text="#{table.status}">Status</strong>: <span th:text="${#messages.msg('status.' + order.status)}"></span></p>
+        <p><strong th:text="#{table.total}">Total</strong>: $<span th:text="${order.totalAmount}"></span></p>
+        <p th:if="${order.voucher != null}"><strong th:text="#{table.voucher}">Voucher</strong>: <span th:text="${order.voucher.code}"></span></p>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th th:text="#{table.product}">Product</th>
+                <th th:text="#{table.quantity}">Quantity</th>
+                <th th:text="#{table.price}">Unit Price ($)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${order.items}">
+                <td th:text="${item.product.name}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="${item.unitPrice}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a th:href="@{/orders/manage}" class="btn-primary" style="margin-top:20px; display:inline-block; padding:8px 16px;" th:text="#{page.orderDetails.backToOrders}">&#8592; Back to Orders</a>
+</div>
+
+</body>
+</html>
